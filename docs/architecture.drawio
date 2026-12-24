@@ -16,19 +16,19 @@
                 <mxCell id="key_gray_text" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=14;verticalAlign=middle;" value="Supporting module" vertex="1">
                     <mxGeometry height="28" width="380" x="1258" y="104" as="geometry"/>
                 </mxCell>
-                <mxCell id="entry" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="Entry points: cli/ and the console scripts in pyproject.toml" vertex="1">
+                <mxCell id="entry" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="Entry points: cli.py and the console scripts in pyproject.toml" vertex="1">
                     <mxGeometry height="176" width="1600" x="40" y="160" as="geometry"/>
                 </mxCell>
-                <mxCell id="shims" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;Compat shims&lt;/b&gt;&lt;br&gt;image_to_lottie.py&lt;br&gt;check_and_preview.py&lt;br&gt;re-export old import names" vertex="1">
+                <mxCell id="shims" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;Compat shims&lt;/b&gt;&lt;br&gt;image_to_lottie.py&lt;br&gt;check_and_preview.py&lt;br&gt;re-export old names, run itl" vertex="1">
                     <mxGeometry height="92" width="300" x="24" y="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="generate" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;image-to-lottie&lt;/b&gt;&lt;br&gt;python -m image_lottie&lt;br&gt;cli/generate.py" vertex="1">
+                <mxCell id="generate" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;python -m image_lottie&lt;/b&gt;&lt;br&gt;__main__.py&lt;br&gt;runs itl" vertex="1">
                     <mxGeometry height="92" width="280" x="348" y="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="quick" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;itl demo · itl animate&lt;/b&gt;&lt;br&gt;cli/quick.py&lt;br&gt;demo image from sample.py" vertex="1">
+                <mxCell id="quick" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;itl demo · animate · check&lt;/b&gt;&lt;br&gt;cli.py main&lt;br&gt;demo image from sample.py" vertex="1">
                     <mxGeometry height="92" width="280" x="652" y="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="check" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;image-to-lottie-check&lt;/b&gt;&lt;br&gt;cli/check.py" vertex="1">
+                <mxCell id="check" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;itl check&lt;/b&gt;&lt;br&gt;--player · --previews&lt;br&gt;validation/" vertex="1">
                     <mxGeometry height="92" width="276" x="1298" y="60" as="geometry"/>
                 </mxCell>
                 <mxCell id="validation" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="validation/: independent checks" vertex="1">

@@ -1,6 +1,9 @@
-"""Compatibility entry point. New clients can import image_lottie directly."""
+"""Compatibility entry point. New clients can import image_lottie directly.
 
-from image_lottie.cli.generate import main
+Running this file runs ``itl``, for example ``python src/image_to_lottie.py demo``.
+"""
+
+from image_lottie.cli import main
 from image_lottie.scene.depth import guess_disparity, load_disparity
 from image_lottie.exporters.lottie import animated, png_data_url, write_lottie
 from image_lottie.motion.keyframes import select_keyframes
@@ -43,4 +46,4 @@ __all__ = [
     "write_lottie",
 ]
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

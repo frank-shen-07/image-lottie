@@ -71,6 +71,11 @@ class PipelineTests(SceneCase):
             with self.subTest(opts=opts), self.assertRaises(ValueError):
                 self.compile(**opts)
 
+    def test_report_is_deterministic(self):
+        first, second = self.compile(preset="swing"), self.compile(preset="swing")
+        self.assertNotIn("seconds", first.report)
+        self.assertEqual(first.report, second.report)
+
     def test_motion_object_and_odd_swing(self):
         req = {"preset": "swing", "frames": 31, "parallax_px": 50, "subject_layer": 50}
         result = self.compile(motion=req)

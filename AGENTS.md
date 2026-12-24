@@ -18,7 +18,7 @@ Follow `src/image_lottie/pipeline.py` from input to output. Use the smallest exi
 | Motion parameters, camera paths, easing and keyframe selection | motion/ |
 | Lottie fields and embedded assets | exporters/lottie.py |
 | Independent checks, player comparison and previews | validation/ |
-| Quick commands, detailed generator and checker | cli/quick.py, cli/generate.py, cli/check.py |
+| Quick commands, detailed generator and checker | cli.py |
 
 Keep shared decisions in the engine. CLI code handles parsing, paths and presentation. Python callers should never need a shell, browser or temporary JSON file to compute motion. Preserve the existing command names, public imports and machine-readable generator report. Document intentional compatibility changes.
 

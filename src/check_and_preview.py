@@ -1,6 +1,9 @@
-"""Compatibility entry point for the sample checker and preview renderer."""
+"""Compatibility entry point for the sample checker and preview renderer.
 
-from image_lottie.cli.check import main
+Running this file runs ``itl``, for example ``python src/check_and_preview.py demo``.
+"""
+
+from image_lottie.cli import main
 from image_lottie.validation.reference import check_rest, ease, reference_frame, value_at
 from image_lottie.validation.structure import check_structure, decode_asset
 

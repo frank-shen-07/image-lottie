@@ -26,18 +26,16 @@ python -m unittest discover -v
 
 Each generation creates a fresh directory under outputs with animation.json and preview.gif. Use -o to select the parent and --frames 30 for a shorter test. Omit --open on a headless machine. PASS covers structure, exact reconstruction at identity and full reference opacity at every displayed frame. Check the GIF for edge artefacts and natural motion yourself. The GIF uses the Pillow reference renderer. To test an independent player follow docs/validation.md. Without a map, lower pixels are treated as nearer.
 
-## Original detailed commands
+## Scripting and advanced options
 
-From the project root, use Python 3.10 or newer in a virtual environment.
+`itl` is the only command you need. `itl animate` and `itl demo` also accept `--fps`, `--tau` (keyframe tolerance in pixels) and `--motion` (a complete motion object). Use `--save PATH` to write the animation to an exact file instead of a run folder. The GIF goes beside it. `--json` prints the generator report on stdout and sends progress to stderr.
 
 ```sh
-python -m pip install -e .
-python examples/make_sample.py outputs
-image-to-lottie outputs/sample.png --disparity outputs/sample_disparity.png --preset swing -o outputs/out.json
-image-to-lottie-check outputs/out.json --input outputs/sample.png --reference-only
+itl demo -p swing --save outputs/out.json --json
+itl check outputs/out.json outputs/sample.png
 ```
 
-The demo keeps generated images and animations in `outputs/`. For player comparisons, MP4 and GIF previews,
+Each run folder also contains `report.json`. Without `--save`, `itl demo` writes `sample.png` and `sample_disparity.png` to the run folder; with `--save`, it writes them beside the animation. Every `itl` command exits 0 when its checks pass, 1 when they fail and 2 for invalid input. For player comparisons and MP4 and GIF previews,
 see [validation and rendering](docs/validation.md).
 
 ## Project layout
@@ -58,7 +56,7 @@ Each stage has its own package under `src/image_lottie/`.
 | [motion/](src/image_lottie/motion/) | `spec.py` chooses presets and validates requests. Camera, easing and keyframes implement the motion. |
 | [exporters/](src/image_lottie/exporters/) | `lottie.py` encodes the image assets and transform tracks. |
 | [validation/](src/image_lottie/validation/) | Structure checks, reference rendering, player comparisons and previews |
-| [cli/](src/image_lottie/cli/) | `generate.py` and `check.py` implement the two installed commands. |
+| [cli.py](src/image_lottie/cli.py) | `main` implements `itl`, which `python -m image_lottie` also runs. |
 
 ## Python API
 
@@ -92,11 +90,11 @@ for preset in ("float", "swing", "push_in"):
     print(preset, document["w"], document["h"], stats)
 ```
 
-For scripted control, supply a complete motion request via `motion=` or the CLI. This replaces automatic subject selection and the separate preset and frame arguments.
+For scripted control, supply a complete motion request via `motion=` or `itl --motion`. This replaces automatic subject selection and the separate preset and frame arguments.
 
 ```sh
-python -m image_lottie outputs/sample.png --disparity outputs/sample_disparity.png \
-  --motion-json '{"preset":"swing","subject_layer":1,"parallax_px":20,"frames":90}' -o outputs/swing.json
+itl animate outputs/sample.png --disparity outputs/sample_disparity.png \
+  --motion '{"preset":"swing","subject_layer":1,"parallax_px":20,"frames":90}' --save outputs/swing.json --json
 ```
 
 ## Development
@@ -110,10 +108,22 @@ translation and positive uniform scale.
 
 ## Migrating from the previous layout
 
-The public `image_lottie` API, `python -m image_lottie` and both installed command names are unchanged.
-Reinstall editable checkouts with `python -m pip install -e .` to register the new source path.
-If running scripts directly with NumPy and Pillow installed, use `python src/image_to_lottie.py`
-and `python src/check_and_preview.py`. The sample generator moved to `examples/make_sample.py`.
+`itl` replaces the `image-to-lottie` and `image-to-lottie-check` commands, which have been removed. `python -m image_lottie`, `python src/image_to_lottie.py` and `python src/check_and_preview.py` now run `itl` and take its arguments.
+
+| Removed command | Replacement |
+| --- | --- |
+| `image-to-lottie IMAGE -o OUT [--motion-json M]` | `itl animate IMAGE --save OUT --json [--motion M]` |
+| `image-to-lottie-check ANIM --input SRC --reference-only` | `itl check ANIM SRC` |
+| `image-to-lottie-check ANIM --input SRC --no-preview` | `itl check ANIM SRC --player` |
+| `image-to-lottie-check ANIM --input SRC [--outdir DIR]` | `itl check ANIM SRC --player --previews DIR` |
+
+Note that `itl animate` also runs the reference check and writes a GIF. Its `--frames` accepts only 30 to 300, while the old generator silently clamped other values. `itl check` uses the player only when `--player` is given.
+
+The report from `compile_image` no longer has a `seconds` entry, so the same input always gives the same report. `animate_scene` no longer accepts `timings=`. The CLI's JSON report keeps only `seconds.total`, the time to compile and save. The per-stage timings were removed, so time the stages yourself when profiling. The rest of the public `image_lottie` API is unchanged.
+
+Reinstall editable checkouts with `python -m pip install -e .` to register the new source path and remove the old console scripts.
+If running without installing, with NumPy and Pillow available, use `python src/image_to_lottie.py` followed by
+the `itl` arguments, for example `python src/image_to_lottie.py demo`. The sample generator moved to `examples/make_sample.py`.
 
 If you imported internal modules directly, update these paths relative to `image_lottie`.
 
@@ -121,4 +131,5 @@ If you imported internal modules directly, update these paths relative to `image
 | --- | --- |
 | `depth`, `layers`, `occlusion` | `scene.depth`, `scene.layers`, `scene.occlusion` |
 | `keyframes` | `motion.keyframes` |
-| `cli.main`, `validation.cli.main` | `cli.generate.main`, `cli.check.main` |
+| `cli.quick.main` | `cli.main` |
+| `cli.main` (the old generator), `cli.generate.main`, `validation.cli.main`, `cli.check.main` | Removed. `cli.main` now runs `itl`, so pass `itl` arguments, or use `compile_image` and `validation.player.inspect_animation` |

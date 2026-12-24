@@ -1,6 +1,5 @@
 """Reusable scene data and motion-dependent layer preparation."""
 
-import time
 from pathlib import Path
 
 import numpy as np
@@ -33,11 +32,8 @@ def prepare_scene(image: str | Path, *, disparity=None, depth=None, layers=5) ->
     return Scene(rgb, labels, deltas)
 
 
-def animate_scene(
-    scene: Scene, *, preset="float", frames=90, motion=None, timings=None
-) -> Animation:
+def animate_scene(scene: Scene, *, preset="float", frames=90, motion=None) -> Animation:
     """Apply a preset or a complete motion request, rebuilding only motion-dependent data."""
-    start = time.perf_counter()
     h, w = scene.labels.shape
     if motion is None:
         if preset not in PRESETS:
@@ -45,10 +41,7 @@ def animate_scene(
         motion = choose_motion(scene.labels, preset, frames)
     request = validate_motion(motion, len(scene.deltas), w)
     d, s = layer_motion(request, scene.deltas, w, h)
-    sampled = time.perf_counter()
     layers, margin, radii = build_layers(scene.rgb, scene.labels, scene.deltas, d, s)
     if 2 * margin >= min(h, w):
         raise ValueError("motion leaves no visible canvas; reduce parallax_px")
-    if timings is not None:
-        timings.update(motion=sampled - start, bands_and_fill=time.perf_counter() - sampled)
     return Animation(scene, request, layers, d, s, margin, radii)

@@ -6,11 +6,12 @@ MP4 encoding requires FFmpeg with libx264 on your PATH.
 
 ```sh
 python -m pip install -e ".[preview]"
-image-to-lottie-check outputs/out.json --input outputs/sample.png --no-preview
-image-to-lottie-check outputs/out.json --input outputs/sample.png --outdir outputs/preview
+itl demo --save outputs/out.json
+itl check outputs/out.json outputs/sample.png --player
+itl check outputs/out.json outputs/sample.png --player --previews outputs/preview
 ```
 
-The last command writes `out.mp4`, `out.gif` and `out_frames.png` under `outputs/preview/`.
+The last command writes `out.mp4`, `out.gif` and `out_frames.png` under `outputs/preview/`. Without `--player`, `--previews` encodes the reference frames instead and needs only FFmpeg.
 The checker compares one frame at a time and removes its temporary frames when it finishes.
 GIF encoding may retain resized frames in memory.
 
@@ -20,8 +21,8 @@ GIF encoding may retain resized frames in memory.
 - Use one of --depth and --disparity. Labels run from zero (nearest) to the back plate. The layer count is an upper bound. Disappearing speckles are removed together with their unused depth entries. A single depth produces an identity animation for every preset.
 - The preset determines easing. Float follows a circle, swing moves horizontally and push_in moves forward and back. Only the lateral presets pin the selected layer. Requests clamp to 30–300 frames and at most 3% of image width for parallax. Keyframe tolerance applies at integer samples before rounding, independently of image reconstruction and playback error.
 - The checker supports the generated image-layer subset. The identity check reassembles the uncropped source. Float and swing can start away from identity. A closing key at op completes the loop while displayed frames cover [0, op).
-- Exit 0 indicates the requested checks passed. Exit 1 indicates identity, reference opacity or configured player threshold failure. Invalid inputs or missing tools produce exit 2. Player metrics are diagnostic by default. Use --min-player-alpha 255 or --min-psnr 30 to enforce thresholds. These settings compare rendered pixels, separately from keyframe tolerance.
-- The optional player test skips when rlottie-python is absent. Preview commands require that package unless --reference-only is given.
+- Exit 0 indicates the requested checks passed. Exit 1 indicates identity, reference opacity or configured player threshold failure. Invalid inputs or missing tools produce exit 2. Player metrics are diagnostic by default. Use --player with --min-player-alpha 255 or --min-psnr 30 to enforce thresholds. These settings compare rendered pixels, separately from keyframe tolerance.
+- The optional player test skips when rlottie-python is absent. `itl check --player` requires that package.
 
 ## Demo verification
 
