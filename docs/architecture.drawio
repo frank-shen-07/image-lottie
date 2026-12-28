@@ -1,160 +1,62 @@
-<mxfile host="65bd71144e">
-    <diagram id="architecture" name="Architecture">
-        <mxGraphModel dx="925" dy="725" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
-            <root>
-                <mxCell id="0"/>
-                <mxCell id="1" parent="0"/>
-                <mxCell id="key_blue" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
-                    <mxGeometry height="28" width="28" x="1220" y="64" as="geometry"/>
-                </mxCell>
-                <mxCell id="key_blue_text" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=14;verticalAlign=middle;" value="Main path of a compile_image() call" vertex="1">
-                    <mxGeometry height="28" width="380" x="1258" y="64" as="geometry"/>
-                </mxCell>
-                <mxCell id="key_gray" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="" vertex="1">
-                    <mxGeometry height="28" width="28" x="1220" y="104" as="geometry"/>
-                </mxCell>
-                <mxCell id="key_gray_text" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=14;verticalAlign=middle;" value="Supporting module" vertex="1">
-                    <mxGeometry height="28" width="380" x="1258" y="104" as="geometry"/>
-                </mxCell>
-                <mxCell id="entry" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="Entry points: cli.py and the console scripts in pyproject.toml" vertex="1">
-                    <mxGeometry height="176" width="1600" x="40" y="160" as="geometry"/>
-                </mxCell>
-                <mxCell id="shims" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;Compat shims&lt;/b&gt;&lt;br&gt;image_to_lottie.py&lt;br&gt;check_and_preview.py&lt;br&gt;re-export old names, run itl" vertex="1">
-                    <mxGeometry height="92" width="300" x="24" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="generate" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;python -m image_lottie&lt;/b&gt;&lt;br&gt;__main__.py&lt;br&gt;runs itl" vertex="1">
-                    <mxGeometry height="92" width="280" x="348" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="quick" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;itl demo · animate · check&lt;/b&gt;&lt;br&gt;cli.py main&lt;br&gt;demo image from sample.py" vertex="1">
-                    <mxGeometry height="92" width="280" x="652" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="check" parent="entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;itl check&lt;/b&gt;&lt;br&gt;--player · --previews&lt;br&gt;validation/" vertex="1">
-                    <mxGeometry height="92" width="276" x="1298" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="validation" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="validation/: independent checks" vertex="1">
-                    <mxGeometry height="308" width="600" x="1040" y="464" as="geometry"/>
-                </mxCell>
-                <mxCell id="player" parent="validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;player.py&lt;/b&gt;&lt;br&gt;inspect_animation(),&lt;br&gt;optional rlottie compare" vertex="1">
-                    <mxGeometry height="80" width="260" x="24" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="preview" parent="validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;preview.py&lt;/b&gt;&lt;br&gt;GIF / MP4 previews" vertex="1">
-                    <mxGeometry height="80" width="252" x="310" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="reference" parent="validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;reference.py&lt;/b&gt;&lt;br&gt;own evaluator; never&lt;br&gt;imports motion/" vertex="1">
-                    <mxGeometry height="80" width="260" x="24" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="structure" parent="validation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;structure.py&lt;/b&gt;&lt;br&gt;schema + asset checks" vertex="1">
-                    <mxGeometry height="80" width="252" x="310" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="scene" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="scene/: image → layered Scene → Animation" vertex="1">
-                    <mxGeometry height="308" width="656" x="40" y="836" as="geometry"/>
-                </mxCell>
-                <mxCell id="builder" parent="scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;builder.py&lt;/b&gt;&lt;br&gt;prepare_scene() → Scene (reusable) · animate_scene() → Animation" vertex="1">
-                    <mxGeometry height="80" width="608" x="24" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="depth" parent="scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;depth.py&lt;/b&gt;&lt;br&gt;load or guess&lt;br&gt;disparity" vertex="1">
-                    <mxGeometry height="80" width="134" x="24" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="layers" parent="scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;layers.py&lt;/b&gt;&lt;br&gt;1-D k-means&lt;br&gt;depth layers" vertex="1">
-                    <mxGeometry height="80" width="134" x="182" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="occlusion" parent="scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;occlusion.py&lt;/b&gt;&lt;br&gt;reveal bands&lt;br&gt;+ fill" vertex="1">
-                    <mxGeometry height="80" width="134" x="340" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="models" parent="scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;models.py&lt;/b&gt;&lt;br&gt;Scene,&lt;br&gt;Animation" vertex="1">
-                    <mxGeometry height="80" width="134" x="498" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="motion" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="motion/: camera paths and keyframes" vertex="1">
-                    <mxGeometry height="308" width="392" x="840" y="836" as="geometry"/>
-                </mxCell>
-                <mxCell id="camera" parent="motion" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;camera.py&lt;/b&gt;&lt;br&gt;per-layer&lt;br&gt;tracks" vertex="1">
-                    <mxGeometry height="80" width="140" x="24" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="spec" parent="motion" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;spec.py&lt;/b&gt;&lt;br&gt;presets,&lt;br&gt;validation" vertex="1">
-                    <mxGeometry height="80" width="140" x="228" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="easing" parent="motion" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;easing.py&lt;/b&gt;&lt;br&gt;cubic bezier" vertex="1">
-                    <mxGeometry height="80" width="140" x="24" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="keyframes" parent="motion" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;keyframes.py&lt;/b&gt;&lt;br&gt;fewest keys&lt;br&gt;within tau" vertex="1">
-                    <mxGeometry height="80" width="140" x="228" y="204" as="geometry"/>
-                </mxCell>
-                <mxCell id="exporters" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="exporters/" vertex="1">
-                    <mxGeometry height="308" width="344" x="1296" y="836" as="geometry"/>
-                </mxCell>
-                <mxCell id="lottie" parent="exporters" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;lottie.py&lt;/b&gt; · export_lottie()&lt;br&gt;image layers + PNG assets" vertex="1">
-                    <mxGeometry height="80" width="296" x="24" y="60" as="geometry"/>
-                </mxCell>
-                <mxCell id="pipeline" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;pipeline.py&lt;/b&gt; · compile_image()&lt;br&gt;runs the stages → Compilation" vertex="1">
-                    <mxGeometry height="80" width="360" x="500" y="500" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge1" edge="1" parent="1" source="generate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="pipeline" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge2" edge="1" parent="1" source="quick" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="pipeline" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge3" edge="1" parent="1" source="quick" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" target="player" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge4" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="player" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge5" edge="1" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="preview" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge6" edge="1" parent="1" source="player" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="reference" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge7" edge="1" parent="1" source="player" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="structure" value="">
-                    <mxGeometry relative="1" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="1194" y="636"/>
-                            <mxPoint x="1476" y="636"/>
-                        </Array>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="edge8" edge="1" parent="1" source="pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="builder" value="1–2: Scene, then Animation">
-                    <mxGeometry relative="1" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="680" y="810"/>
-                            <mxPoint x="368" y="810"/>
-                        </Array>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="edge9" edge="1" parent="1" source="pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="lottie" value="3: Lottie JSON + stats">
-                    <mxGeometry relative="1" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="680" y="810"/>
-                            <mxPoint x="1468" y="810"/>
-                        </Array>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="edge10" edge="1" parent="1" source="builder" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="depth" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge11" edge="1" parent="1" source="builder" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="layers" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge12" edge="1" parent="1" source="builder" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="occlusion" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge13" edge="1" parent="1" source="builder" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="models" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge14" edge="1" parent="1" source="builder" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.3247;entryDx=0;entryDy=0;" target="motion" value="validate + sample motion">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge15" edge="1" parent="1" source="camera" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" target="easing" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge16" edge="1" parent="1" source="keyframes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" target="easing" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="edge17" edge="1" parent="1" source="lottie" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" target="keyframes" value="compress_track()">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-            </root>
-        </mxGraphModel>
-    </diagram>
+<mxfile host="image-to-lottie">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontSize=18;" value="&lt;b&gt;image-to-lottie&lt;/b&gt;: a picture (and optionally a prompt) in, a looping 2D Lottie out" vertex="1"><mxGeometry x="40" y="20" width="900" height="40" as="geometry"/></mxCell>
+        <mxCell id="key_blue" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1"><mxGeometry x="1400" y="40" width="28" height="28" as="geometry"/></mxCell>
+        <mxCell id="key_blue_text" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;" value="Main path of animate() / itl animate" vertex="1"><mxGeometry x="1438" y="40" width="300" height="28" as="geometry"/></mxCell>
+        <mxCell id="key_grey" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="" vertex="1"><mxGeometry x="1400" y="80" width="28" height="28" as="geometry"/></mxCell>
+        <mxCell id="key_grey_text" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;" value="Supporting module or choice" vertex="1"><mxGeometry x="1438" y="80" width="300" height="28" as="geometry"/></mxCell>
+        <mxCell id="key_rule" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#555555;" value="&lt;b&gt;Guarantees&lt;/b&gt;&lt;br&gt;Every move is at rest at frame 0 and at frame N: frame 0 equals the input pixel for pixel and the loop closes. The camera zooms instead of cropping, so the canvas stays the picture's size." vertex="1"><mxGeometry x="1400" y="124" width="300" height="130" as="geometry"/></mxCell>
+        <mxCell id="m_in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value='&lt;b&gt;Picture&lt;/b&gt; + optional &lt;b&gt;prompt&lt;/b&gt;&lt;br&gt;itl animate IMAGE ["PROMPT"]  /  animate()' vertex="1"><mxGeometry x="520" y="90" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_writer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;writer.py&lt;/b&gt; build_request()&lt;br&gt;prompt + earlier spec + schema → one JSON reply" vertex="1"><mxGeometry x="520" y="202" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_spec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;spec.py&lt;/b&gt; normalise() + rescale()&lt;br&gt;clamp, drop and note; view px → picture px" vertex="1"><mxGeometry x="520" y="314" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_scene" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;engine.Scene&lt;/b&gt;&lt;br&gt;cut parts once, estimate depth once; reused on revisions" vertex="1"><mxGeometry x="520" y="426" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_compose" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;compose.py&lt;/b&gt; compile_plan()&lt;br&gt;part tree, depth groups, fills behind parts, cover zoom" vertex="1"><mxGeometry x="520" y="538" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_plan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;plan.py&lt;/b&gt; LayerPlan&lt;br&gt;null + image layers with per-frame tracks" vertex="1"><mxGeometry x="520" y="650" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_export" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;export.py&lt;/b&gt; plan_to_lottie()&lt;br&gt;thin keyframes, embed PNGs" vertex="1"><mxGeometry x="520" y="762" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_check" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;check.py&lt;/b&gt; inspect()  (independent of the engine)&lt;br&gt;allowlist, rest = input, loop, alpha" vertex="1"><mxGeometry x="520" y="874" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="m_out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Run folder&lt;/b&gt;&lt;br&gt;animation.json · spec.json · preview.gif · report.json · parts.png" vertex="1"><mxGeometry x="520" y="986" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="e_m_in_m_writer" edge="1" parent="1" source="m_in" target="m_writer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_writer_m_spec" edge="1" parent="1" source="m_writer" target="m_spec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_spec_m_scene" edge="1" parent="1" source="m_spec" target="m_scene" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_scene_m_compose" edge="1" parent="1" source="m_scene" target="m_compose" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_compose_m_plan" edge="1" parent="1" source="m_compose" target="m_plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_plan_m_export" edge="1" parent="1" source="m_plan" target="m_export" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_export_m_check" edge="1" parent="1" source="m_export" target="m_check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_m_check_m_out" edge="1" parent="1" source="m_check" target="m_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l_writers" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="Writers: --writer (pick one)" vertex="1"><mxGeometry x="40" y="150" width="400" height="400" as="geometry"/></mxCell>
+        <mxCell id="w_anthropic" parent="l_writers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;anthropic&lt;/b&gt;  Claude via the anthropic SDK&lt;br&gt;ant auth login or ANTHROPIC_API_KEY" vertex="1"><mxGeometry x="14" y="50" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="w_openai" parent="l_writers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;openai&lt;/b&gt;  openai:MODEL; OPENAI_BASE_URL for any&lt;br&gt;compatible service or a local server" vertex="1"><mxGeometry x="14" y="120" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="w_command" parent="l_writers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;command&lt;/b&gt;  your program:&lt;br&gt;request JSON on stdin, reply on stdout" vertex="1"><mxGeometry x="14" y="190" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="w_reply" parent="l_writers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;--spec&lt;/b&gt;  a spec you wrote (no model)" vertex="1"><mxGeometry x="14" y="260" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="w_default" parent="l_writers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;no prompt&lt;/b&gt;  default_spec(): a camera move&lt;br&gt;(-p float | swing | push_in)" vertex="1"><mxGeometry x="14" y="330" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="e_writers" edge="1" parent="1" source="l_writers" target="m_writer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="reply JSON"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n_upload" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#555555;" value="anthropic and openai send the picture to that service: they need allow_upload=True, which choosing them on the command line gives." vertex="1"><mxGeometry x="40" y="560" width="400" height="60" as="geometry"/></mxCell>
+        <mxCell id="l_moves" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="moves/ registry: one file per move" vertex="1"><mxGeometry x="980" y="200" width="380" height="330" as="geometry"/></mxCell>
+        <mxCell id="mv_move" parent="l_moves" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;move&lt;/b&gt;  slide dx, dy and back" vertex="1"><mxGeometry x="14" y="50" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="mv_turn" parent="l_moves" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;turn&lt;/b&gt;  rotate about a pivot" vertex="1"><mxGeometry x="14" y="106" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="mv_scale" parent="l_moves" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;scale&lt;/b&gt;  grow or shrink about a pivot" vertex="1"><mxGeometry x="14" y="162" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="mv_fade" parent="l_moves" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;fade&lt;/b&gt;  opacity down and back (parts)" vertex="1"><mxGeometry x="14" y="218" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="mv_camera" parent="l_moves" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;camera&lt;/b&gt;  depth parallax (all): float, swing, push_in" vertex="1"><mxGeometry x="14" y="274" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="n_moves" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#555555;" value="Each Move declares its params once; the schema, the writer's instructions and the clamps are generated from them. Adding a move is adding a file." vertex="1"><mxGeometry x="980" y="600" width="380" height="70" as="geometry"/></mxCell>
+        <mxCell id="e_moves_writer" edge="1" parent="1" source="l_moves" target="m_writer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="schema + instructions"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_moves_spec" edge="1" parent="1" source="l_moves" target="m_spec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="clamps"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_moves_compose" edge="1" parent="1" source="l_moves" target="m_compose" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="tracks"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l_scene" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="Scene sources (offline fallbacks)" vertex="1"><mxGeometry x="40" y="650" width="400" height="330" as="geometry"/></mxCell>
+        <mxCell id="s_cut" parent="l_scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;parts.py&lt;/b&gt;  MobileSAM (ONNX, optional) + edge snap ·&lt;br&gt;colour fill (fallback) · --cutout DIR" vertex="1"><mxGeometry x="14" y="50" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="s_depth" parent="l_scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;depth.py&lt;/b&gt;  Depth Anything (ONNX, optional) ·&lt;br&gt;--disparity / --depth map · row guess" vertex="1"><mxGeometry x="14" y="120" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="s_fill" parent="l_scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;fill.py&lt;/b&gt;  what moving parts uncover:&lt;br&gt;LaMa (ONNX, optional) · smooth fill" vertex="1"><mxGeometry x="14" y="190" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="s_layers" parent="l_scene" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;layers.py&lt;/b&gt;  weighted k-means depth layers,&lt;br&gt;reveal bands, slivers" vertex="1"><mxGeometry x="14" y="260" width="372" height="58" as="geometry"/></mxCell>
+        <mxCell id="e_scene_scene" edge="1" parent="1" source="l_scene" target="m_scene" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="masks, nearness"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_layers_compose" edge="1" parent="1" source="l_scene" target="m_compose" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l_checks" parent="1" style="swimlane;startSize=36;rounded=1;arcSize=3;html=1;whiteSpace=wrap;collapsible=0;fontStyle=1;fontSize=14;align=left;spacingLeft=12;fillColor=#eeeeee;swimlaneFillColor=#fafafa;strokeColor=#bbbbbb;" value="Optional extras" vertex="1"><mxGeometry x="980" y="860" width="380" height="162" as="geometry"/></mxCell>
+        <mxCell id="c_player" parent="l_checks" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;--player&lt;/b&gt;  compare frames with rlottie" vertex="1"><mxGeometry x="14" y="50" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="c_previews" parent="l_checks" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;preview.py&lt;/b&gt;  GIF; MP4 + contact sheet (FFmpeg)" vertex="1"><mxGeometry x="14" y="106" width="352" height="44" as="geometry"/></mxCell>
+        <mxCell id="e_checks" edge="1" parent="1" source="l_checks" target="m_check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
 </mxfile>

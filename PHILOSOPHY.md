@@ -12,15 +12,16 @@ Put a decision in the engine whenever two clients need to agree on its outcome. 
 
 | Decision | Where it belongs |
 | --- | --- |
-| Which layer stays pinned, how far it can move and how to handle an invalid request | Shared motion logic |
+| Which layer stays pinned, how far a part can move and what to do with an invalid spec | Shared motion logic (moves/, spec.py) |
+| What a model is asked and how its reply is read | writer.py, the same for every provider |
 | Whether to show a slider, accept a flag or suggest a preset | Interface |
 | Which regions need filling after the camera moves | Scene and geometry code |
 | How to encode a transform or embed a PNG | Exporter |
 | When to open a browser or ask before overwriting a file | Calling application |
 
-Today the CLI and Python API share the compilation pipeline. A future GUI or agent should call the same operations. A useful design test is whether a bug fixed in a slider-driven preview would also be fixed for someone running a batch job.
+Today the CLI and Python API share one engine. A future GUI or agent should call the same operations. A useful design test is whether a bug fixed in a slider-driven preview would also be fixed for someone running a batch job.
 
-Keep the short path short. A first-time user can run `itl demo`. A developer can use `prepare_scene`, `animate_scene` and `export_lottie` independently. Keep both paths working as we add options.
+Keep the short path short. A first-time user can run `itl demo`. A developer can use `Scene`, `compile_spec` and `animate` independently. Keep both paths working as we add options.
 
 ## Respect the artwork and the limits of inference
 
@@ -28,7 +29,7 @@ Keep the input intact. Make it clear what came from the artist, what the engine 
 
 For example, the current fallback assumes lower pixels are nearer. It may split a tall tree across several layers. If the tree tears during a pan, inspect the disparity and layer boundaries before adjusting the easing. A technically valid file can still look wrong.
 
-Keep the core usable offline. If a future model proposes a camera move, pass its parameters through the same validation as a manual request. Keep model downloads and remote processing explicit. Never silently send someone's artwork to a service.
+Keep the core usable offline. A model's spec passes through the same validation as one written by hand, and any spec can be replayed without the model (`--spec`). Keep model downloads and remote processing explicit. Never silently send someone's artwork to a service.
 
 ## Make changes reproducible
 
@@ -52,9 +53,9 @@ Suppose a designer wants half as much motion.
 
 1. Define what half means. For lateral movement, halve the maximum relative displacement in pixels. Keep the duration, subject and layer assignments fixed.
 2. Convert the slider value into the existing motion request. Let shared code validate the pixel budget.
-3. Reuse the prepared scene. Recompute the camera tracks, newly exposed regions and crop because they depend on movement.
+3. Reuse the prepared scene. Recompute the camera tracks, newly exposed regions and zoom because they depend on movement.
 4. Test the request through the Python API. Check the pinned layer, relative motion and loop closure. Compare the same request from the interface.
-5. Preview the edges of the subject. A smaller displacement may change the crop, so compare motion in source coordinates.
+5. Preview the edges of the subject. A smaller displacement changes the zoom, so compare motion in source coordinates.
 
 This is a design example for a future control. It also explains why a GUI can stay small while the engine remains useful on its own.
 
