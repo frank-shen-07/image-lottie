@@ -1,9 +1,18 @@
-"""Produce MP4, GIF and a four-frame contact sheet from player-rendered PNGs."""
+"""Previews: a looping GIF from rendered frames (Pillow only), and MP4, GIF and a
+four-frame contact sheet from a folder of PNG frames (needs FFmpeg with libx264)."""
 
 import subprocess
 from pathlib import Path
 
 from PIL import Image
+
+
+def save_gif(path, frames, fps):
+    """Save frames as a looping GIF. GIF stores delays in centiseconds, so spread the rounding."""
+    times = [round(n * 100 / fps) for n in range(len(frames) + 1)]
+    durations = [10 * (y - x) for x, y in zip(times, times[1:])]
+    frames[0].save(path, save_all=True, append_images=frames[1:], duration=durations, loop=0)
+    return Path(path)
 
 
 def write_previews(directory, output, stem, doc, gif_width):

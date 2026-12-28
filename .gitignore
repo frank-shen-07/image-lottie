@@ -5,14 +5,12 @@ __pycache__/
 build/
 dist/
 .ruff_cache/
-sample/
-out.json
-preview/
+.mypy_cache/
 
-# Local demo outputs
+# Local run outputs and downloaded models
 /outputs/
+/models/
 
 # macOS / local inputs
 .DS_Store
-/anime.jpg
 anime.jpg
